@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="pt-28 pb-20">
+  <div class="max-w-4xl mx-auto px-6 md:px-12">
+
+    <!-- Header succès -->
+    <div class="text-center mb-14">
+      <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+        <span class="material-symbols-outlined text-primary text-5xl">check_circle</span>
+      </div>
+      <p class="text-primary text-xs font-bold uppercase tracking-widest mb-2">Réservation confirmée</p>
+      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-on-surface leading-tight">
+        Vos billets sont<br/><span class="text-primary">prêts !</span>
+      </h1>
+      <p class="text-on-surface-variant mt-4 max-w-md mx-auto">
+        Bonjour <strong>{{ first_name }} {{ last_name }}</strong>, votre réservation a bien été enregistrée. Présentez le QR code à l'entrée.
+      </p>
+    </div>
+
+    <!-- Récap commande -->
+    <div class="bg-surface-container-low rounded-3xl p-6 mb-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Commande</p>
+        <p class="font-extrabold text-on-surface">#{{ order.id }}</p>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Événement</p>
+        <p class="font-extrabold text-on-surface">{{ event.title|title }}</p>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Billets</p>
+        <p class="font-extrabold text-on-surface">{{ quantity }}</p>
+      </div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Total payé</p>
+        <p class="font-extrabold text-primary text-lg">{{ total }} FCFA</p>
+      </div>
+    </div>
+
+    <!-- Un ticket par billet -->
+    {% for item in tickets %}
+    <div class="bg-surface-container-lowest rounded-[2rem] overflow-hidden shadow-[0px_16px_40px_rgba(42,43,81,0.10)] border border-outline-variant/10 mb-8">
+
+      <!-- Bannière événement -->
+      <div class="relative h-40 overflow-hidden">
+        <img src="{{ event.hero_image_url }}" class="w-full h-full object-cover" alt="{{ event.title }}">
+        <div class="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-transparent"></div>
+        <div class="absolute inset-0 flex items-center px-8">
+          <div>
+            <span class="bg-primary text-on-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">{{ event.category }}</span>
+            <h2 class="text-2xl font-extrabold text-on-surface mt-2 tracking-tight">{{ event.title|title }}</h2>
+            <p class="text-on-surface-variant text-sm">{{ event.event_date|date:"E d M Y à H:i" }}</p>
+          </div>
+        </div>
+        <!-- Numéro billet -->
+        <div class="absolute top-4 right-6 bg-surface-container-lowest/90 backdrop-blur-sm px-4 py-2 rounded-full">
+          <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Billet {{ forloop.counter }}/{{ quantity }}</p>
+        </div>
+      </div>
+
+      <!-- Ligne de découpe stylisée -->
+      <div class="flex items-center">
+        <div class="w-6 h-6 rounded-full bg-background -ml-3 flex-shrink-0"></div>
+        <div class="flex-1 border-t-2 border-dashed border-outline-variant/40 mx-2"></div>
+        <div class="w-6 h-6 rounded-full bg-background -mr-3 flex-shrink-0"></div>
+      </div>
+
+      <!-- Corps du ticket -->
+      <div class="p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Infos acheteur + événement -->
+        <div class="md:col-span-2 space-y-6">
+
+          <!-- Acheteur -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Titulaire</p>
+              <p class="font-bold text-on-surface text-lg">{{ first_name }} {{ last_name }}</p>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Email</p>
+              <p class="font-semibold text-on-surface text-sm break-all">{{ user.email }}</p>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Téléphone</p>
+              <p class="font-semibold text-on-surface">{{ phone|default:"—" }}</p>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Catégorie</p>
+              <p class="font-bold text-primary">{{ tier.name }}</p>
+            </div>
+          </div>
+
+          <!-- Infos lieu -->
+          <div class="grid grid-cols-2 gap-4 pt-4 border-t border-outline-variant/20">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary mt-0.5">location_on</span>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Lieu</p>
+                <p class="font-semibold text-on-surface">{{ event.venue.nom }}</p>
+                <p class="text-sm text-on-surface-variant">{{ event.venue.vile }}</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-primary mt-0.5">calendar_today</span>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Date</p>
+                <p class="font-semibold text-on-surface">{{ event.event_date|date:"d M Y" }}</p>
+                <p class="text-sm text-on-surface-variant">{{ event.event_date|date:"H:i" }} • Portes 1h avant</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Token billet -->
+          <div class="bg-surface-container p-4 rounded-2xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Référence billet</p>
+            <p class="font-mono text-xs text-on-surface break-all">{{ item.ticket.qr_code_token }}</p>
+          </div>
+        </div>
+
+        <!-- QR Code -->
+        <div class="flex flex-col items-center justify-center gap-4">
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/20">
+            <img src="data:image/png;base64,{{ item.qr_code }}"
+                 alt="QR Code billet"
+                 class="w-40 h-40 block">
+          </div>
+          <p class="text-xs text-on-surface-variant text-center font-semibold">Scannez à l'entrée</p>
+          <span class="bg-primary/10 text-primary text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">
+            {{ item.ticket.status|title }}
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Pied du ticket -->
+      <div class="bg-surface-container px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2 text-on-surface-variant text-xs">
+          <span class="material-symbols-outlined text-sm">verified</span>
+          Garanti par Le Curateur Cinétique
+        </div>
+        <p class="text-xs font-bold text-primary">{{ tier.price }} FCFA</p>
+      </div>
+
+    </div>
+    {% endfor %}
+
+    <!-- Actions -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+      <button onclick="window.print()"
+        class="flex items-center justify-center gap-2 px-8 py-4 rounded-full border-2 border-primary text-primary font-bold hover:bg-primary hover:text-on-primary transition-all">
+        <span class="material-symbols-outlined">print</span>
+        Imprimer les billets
+      </button>
+      <a href="{% url 'index' %}"
+        class="flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-primary text-on-primary font-bold shadow-lg shadow-primary/20 hover:scale-[0.98] transition-transform">
+        <span class="material-symbols-outlined">explore</span>
+        Explorer d'autres événements
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<style>
+@media print {
+  nav, footer, button, .no-print { display: none !important; }
+  main { padding-top: 0 !important; }
+}
+</style>
+{% endblock %}

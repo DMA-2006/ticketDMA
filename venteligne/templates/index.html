@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<main class="pt-20">
+<!-- Hero Section: Intentional Asymmetry -->
+<section class="relative min-h-[870px] flex items-center overflow-hidden px-8 max-w-[1920px] mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 w-full">
+<!-- Text Content -->
+<div class="lg:col-span-7 flex flex-col justify-center z-10">
+<div class="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full w-fit mb-8 shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-xs font-bold tracking-widest uppercase">Des expériences en direct vous attendent</span>
+</div>
+<h1 class="text-6xl md:text-8xl font-extrabold text-on-surface tracking-tighter leading-[0.9] mb-8">
+                        Le pouls de <br/>
+<span class="bg-gradient-to-r from-primary to-primary-container bg-clip-text text-transparent italic">Culture moderne.</span>
+</h1>
+<p class="text-on-surface-variant text-xl max-w-xl mb-10 leading-relaxed">
+                       Nous organisons des événements exceptionnels, de la techno underground aux vernissages de galeries d'art. Plus que de simples billets : des accès privilégiés.
+                    </p>
+<!-- Editorial Search Bar -->
+<form method="get" action=""  class="bg-surface-container-low p-2 rounded-full flex items-center max-w-2xl shadow-sm border border-outline-variant/20 focus-within:bg-surface-container-lowest transition-all">
+
+    <div class="flex-1 flex items-center px-6 gap-3">
+        <span class="material-symbols-outlined text-on-surface-variant">search</span>
+
+        <input 
+            type="text" 
+            name="item"
+            value="{{ request.GET.item }}"
+            placeholder="événements,lieux"
+            class="bg-transparent border-none focus:ring-0 w-full text-on-surface placeholder:text-on-surface-variant/50 font-medium outline-none"
+        />
+    </div>
+
+    <button 
+        type="submit"
+        class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold shadow-lg hover:shadow-primary/20 active:scale-95 transition-all">
+        Rechercher
+    </button>
+
+</form>
+
+</div>
+</div>
+<!-- Hero Visual: Glassmorphism Card -->
+<div class="lg:col-span-5 relative flex items-center justify-center">
+<div class="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="vibrant abstract close-up of a neon-lit concert crowd with blurred light trails and electric blue and violet atmospheric haze" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA29nDXJRcaqxbA9477iEqW0Oz0eoxn1OQd81INKWMG0Q7bQBf5XFkflYiIiOR4N8Ya8W_gwVbVgLgTO2W5PLPyabvBiTBj-V8b09V3yNDgJBZ02R1VqzG52AH1IhXc_hmnQpRTABlFNMxScRRoVlW4MgdWqmwQtyijwMX0qBeUxYV9F9VTdMN4YGWTu2eWw5BMW_3mI5LO0yvDMcfjRJY0SHH95WJ-kNXn6E-YL-cnaOefxlrNs9GVp1vJuLKH04_kZwg8jdL2Vw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-8 left-8 right-8 backdrop-blur-xl bg-white/10 border border-white/20 p-6 rounded-2xl">
+<div class="flex justify-between items-end">
+<div>
+<span class="text-tertiary-fixed font-bold text-xs uppercase tracking-widest mb-1 block">Featured Event</span>
+<h3 class="text-white text-2xl font-bold tracking-tight">Laboratoire de son cinétique 02</h3>
+<p class="text-white/70 text-sm">Entrepôt industriel, Berlin</p>
+</div>
+<div class="bg-primary text-white p-3 rounded-xl">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Accent Element -->
+<div class="absolute -top-12 -right-12 w-64 h-64 bg-primary/10 rounded-full blur-3xl -z-10"></div>
+</div>
+</div>
+</section>
+<!-- Trending Events: Tonal Grid -->
+<section class="bg-surface-container-low py-24 px-8">
+<div class="max-w-[1920px] mx-auto">
+<div class="flex justify-between items-end mb-16">
+<div>
+<h2 class="text-4xl font-extrabold tracking-tighter text-on-surface mb-2">Expériences tendances</h2>
+<p class="text-on-surface-variant font-medium">Événements très demandés sélectionnés par nos rédacteurs.</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-2 hover:translate-x-1 transition-transform">
+                       Voir toutes les tendances <span class="material-symbols-outlined" data-icon="east">east
+
+</span>
+</button>
+
+</div>
+
+ {% if Evene %}
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+    {% for event in Evene %}
+
+    <div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+        
+        <div class="relative h-64 overflow-hidden">
+            <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                 src="{{ event.hero_image_url }}"/>
+
+           
+        </div>
+
+        <div class="p-6">
+            
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="text-lg font-bold text-on-surface leading-tight tracking-tight">
+                    {{ event.title }}
+                </h3>
+
+                <div class="bg-tertiary-container/20 p-1.5 rounded-lg">
+                    <span class="material-symbols-outlined text-tertiary text-xl">sensors</span>
+                </div>
+            </div>
+
+            <div class="space-y-3 mb-6">
+                
+                <div class="flex items-center gap-2 text-on-surface-variant text-sm">
+                    <span class="material-symbols-outlined text-lg">calendar_today</span>
+                    <span>{{ event.event_date }}</span>
+                </div>
+
+                <div class="flex items-center gap-2 text-on-surface-variant text-sm">
+                    <span class="material-symbols-outlined text-lg">location_on</span>
+                    <span>{{ event.venue }}</span>
+                </div>
+
+            </div>
+
+            <div class="flex justify-between items-center pt-4 border-t border-outline-variant/10">
+                <a  href="{% url 'detail' event.id %}" class="text-primary font-bold hover:underline">
+                Prends ton ticket
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<p class="text-center text-gray-500">Aucun événement disponible</p>
+
+{% endif %}
+</div>
+
+
+</section>
+<!-- Browse by Category: Bento Style -->
+<section class="py-24 px-8 max-w-[1920px] mx-auto">
+<h2 class="text-4xl font-extrabold tracking-tighter text-on-surface mb-16">Explorez votre vibration</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-6 h-[600px]">
+<!-- Large Category -->
+<div class="md:col-span-2 md:row-span-2 group relative overflow-hidden rounded-3xl cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="energetic festival crowd at night with colorful laser lights beaming across the sky and silhouettes of raised hands" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs77WEQzWISQW1gZer59ROb0I9BRMpTdJ2vrrx8ArRSTwoRC2nPUtXfCrfKqxJxIuZgZA6vZP1fraR5-jcCTOXhGwqNoMOqiV6zJrfH1gXOYD2llx3L0JevQZF0eXnAQjt8XxFRldEFgzBLMQXXyjfr9COjooQrhVKWqDNkfUy06z3VxgUS8CLdd_Lo6q7FXZL6AvSOLDOzNUZilghxA6IGJHLxQY6IIJx2mZZ9wFLmR2sHb5Ln0CH-L7xxecxRRQ3LMMHM4nBAw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-10 left-10">
+<h3 class="text-4xl font-extrabold text-white tracking-tighter mb-2">Electronic &amp; Live</h3>
+<p class="text-white/80 font-medium">840+ Active Events</p>
+</div>
+</div>
+<!-- Medium Category -->
+<div class="md:col-span-2 group relative overflow-hidden rounded-3xl cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="clean minimal museum hallway with soft architectural lighting and shadows cast from a large sculpture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZj8-F2EjMMqYUxfn_BVWF6BpzzllDF5JnxU_JIU1bpHWp_attna6MDcVl9lsCd4JJnlYcMpenQR4N1XbKKWtxN9yWCtcdY0RnsItqSEkSSTUWeGtokeifEj_cT05ordhnCfGKi0Uknp6cf2U1AAKcERWjojCBCqD7fXNwwM0jWCai7xvnRUDV68Lfpgo4GDJHjyQhzIjSqcK-pVk_nc4r0uZqXBqfmEYi_C3zpc3yccUXKVWY_ATbXKP5LpoCm2-T2Ps8ik8VFg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<h3 class="text-2xl font-extrabold text-white tracking-tighter mb-1">Galleries &amp; Exhibits</h3>
+<p class="text-white/80 text-sm">Curated seasonal shows</p>
+</div>
+</div>
+<!-- Small Category A -->
+<div class="group relative overflow-hidden rounded-3xl cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="high-tech conference stage with large LED screen displaying abstract data visualizations in bright cyan and magenta" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmlOccWIdBqtjokvnsLeKL3rbrelvKOCKw1CUCbw_DykwHgltsJkeoSUr3GrMCu-Di6HhpKkEdkyxa9cOnY51gg3-BQ20j2THSDeexNuC_9b_2qtKaCNJg4zIk1mTIcnzPMi3nU_Ij4umd4FDJp9s3026FudGVs_E9CZAQV3_5ylUos6IEPti4po4-OuOJxK8byBgAy2Qx9VZmxpyNalQumJj4cAODp1QIcWl39fn2dn_EMoAywacAfyMNubX1Vo-XT05f-zaIdQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<h3 class="text-xl font-extrabold text-white tracking-tighter">Conferences</h3>
+</div>
+</div>
+<!-- Small Category B -->
+<div class="group relative overflow-hidden rounded-3xl cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="peaceful yoga studio at dawn with soft sunlight streaming through large windows and a few meditation mats laid out on a wooden floor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMpf-1Xabvv32h_N2UoD0LyqLagEM-jGNQg4IoCHOfPn_c2EIWECAEc4KheAMkU-6eoDEBa3qNq4uTGk_GN1HVjGF5S7qgXl6BUpQqSqNCA6PPlXMS1m3QlBfJ5mtJS3HutugilGlCjzrUsduePVZNtlXLl8OoT9NCiguNWnD8qGlwpFgRNkLdVIc89UiTV0R5e77seUSj9RizQzmLKuzaL6ezTMf5P3mna-aIJ9onHczuql-XfgzQwydI-7qP0w8-rmZK_Z_S6g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<h3 class="text-xl font-extrabold text-white tracking-tighter">Wellness</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Membership Banner -->
+<section class="px-8 mb-24 max-w-[1920px] mx-auto">
+<div class="bg-primary rounded-[2rem] p-16 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-12">
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-container rounded-full blur-[100px] opacity-30"></div>
+<div class="absolute -bottom-24 -left-24 w-96 h-96 bg-tertiary-fixed rounded-full blur-[100px] opacity-20"></div>
+<div class="relative z-10 max-w-2xl">
+<h2 class="text-5xl font-extrabold text-white tracking-tighter mb-6">Améliorez votre accès avec l'abonnement Curator Gold.</h2>
+<p class="text-on-primary/80 text-lg font-medium leading-relaxed mb-8">
+                Rejoignez le cercle restreint pour bénéficier de réservations prioritaires, de lieux secrets et d'un service de conciergerie réservé aux membres pour les événements internationaux.
+                    </p>
+</div>
+<div class="relative z-10 hidden lg:block">
+<div class="bg-white/10 backdrop-blur-2xl p-8 rounded-3xl border border-white/20 rotate-3 shadow-2xl">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 bg-secondary-fixed rounded-full"></div>
+<div>
+<p class="text-white font-bold">Alex Curator</p>
+<p class="text-white/60 text-xs">Membre Premium </p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="h-2 bg-white/20 rounded-full w-48"></div>
+<div class="h-2 bg-white/20 rounded-full w-32"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+
+
+{% endblock %}

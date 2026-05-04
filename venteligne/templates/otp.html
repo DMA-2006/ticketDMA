@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="pt-32 pb-20">
+  <div class="max-w-md mx-auto px-6">
+    <div class="bg-surface-container-lowest rounded-[2rem] p-10 shadow-[0px_12px_32px_rgba(42,43,81,0.08)] border border-outline-variant/10">
+
+      <div class="text-center mb-8">
+        <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+          <span class="material-symbols-outlined text-primary text-4xl">lock</span>
+        </div>
+        <h1 class="text-3xl font-extrabold text-on-surface">Vérification</h1>
+        <p class="text-on-surface-variant mt-2">Code envoyé à <strong>{{ email }}</strong></p>
+      </div>
+
+      {% if messages %}
+        {% for message in messages %}
+        <div class="mb-4 p-4 rounded-2xl {% if message.tags == 'error' %}bg-error/10 text-error{% else %}bg-primary/10 text-primary{% endif %} text-sm font-semibold">
+          {{ message }}
+        </div>
+        {% endfor %}
+      {% endif %}
+
+<form method="POST" class="space-y-6">
+        {% csrf_token %}
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Code à 6 chiffres</label>
+          <input type="text" name="code" required maxlength="6" placeholder="000000"
+            autofocus
+            class="w-full px-5 py-5 rounded-2xl bg-surface-container border border-outline-variant/30 text-on-surface text-center text-3xl font-extrabold tracking-[0.5em] placeholder:text-on-surface-variant/30 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all">
+        </div>
+        <button type="submit"
+          class="w-full py-4 rounded-full bg-primary text-on-primary font-bold text-lg shadow-lg shadow-primary/20 hover:scale-[0.98] transition-transform">
+          Confirmer
+        </button>
+        
+        <!-- Resend OTP with countdown timer -->
+        <div class="text-center">
+          <p class="text-sm text-on-surface-variant mb-2">Pas reçu le code ?</p>
+          <button type="submit" name="resend" value="1" id="resend-btn"
+            class="text-sm font-semibold text-primary hover:text-primary-dim transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            {% if otp_countdown %}disabled{% endif %}>
+            Renvoyer un code
+            {% if otp_countdown %}
+              <span id="countdown" class="ml-2 font-mono">({{ otp_countdown }}s)</span>
+            {% endif %}
+          </button>
+        </div>
+      </form>
+      
+{% if otp_countdown %}
+      <div id="otp-meta" data-countdown="{{ otp_countdown }}" style="display:none;"></div>
+
+<script>
+  (function() {
+    var seconds = parseInt(document.getElementById('otp-meta').dataset.countdown || '60');
+    var btn = document.getElementById('resend-btn');
+    var countdown = document.getElementById('countdown');
+    
+    if (btn && countdown) {
+      var interval = setInterval(function() {
+        seconds--;
+        if (seconds <= 0) {
+          clearInterval(interval);
+          btn.disabled = false;
+          countdown.textContent = '';
+          btn.innerHTML = 'Renvoyer un code';
+        } else {
+          countdown.textContent = '(' + seconds + 's)';
+        }
+      }, 1000);
+    }
+  })();
+</script>
+{% endif %}
+</main>
+{% endblock %}

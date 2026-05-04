@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="pt-20">
+<section class="relative w-full h-[614px] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="concert avec éclairage bleu et violet vibrant" src="{{ event.hero_image_url }}"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-8 md:p-16">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-wrap gap-3 mb-6">
+<span class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase">Vente rapide</span>
+<span class="bg-tertiary-container text-on-tertiary-container px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> {% if event.status == 'en cours' %}En cours{% else %}À venir{% endif %}
+</span>
+</div>
+<h1 class="text-5xl md:text-7xl font-extrabold text-on-surface tracking-tighter mb-4 leading-none">{{ event.title|title }}<br/><span class="text-primary">{{ event.category }}</span></h1>
+</div>
+</div>
+</section>
+
+<!-- Grille de contenu -->
+<div class="max-w-7xl mx-auto px-8 md:px-16 py-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Gauche: Détails événement -->
+<div class="lg:col-span-8 space-y-12">
+<!-- Infos méta asymétriques -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-surface-container-low p-8 rounded-3xl">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider">Date & Heure</p>
+<p class="text-xl font-bold text-on-surface">{{ event.event_date|date:"E d M Y à H:i" }}</p>
+<p class="text-on-surface-variant">Portes ouvertes 1h avant</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider">Lieu</p>
+<p class="text-xl font-bold text-on-surface">{{ event.venue.nom }}</p>
+<p class="text-on-surface-variant">{{ event.venue.vile }} • {{ event.venue.capacity }} places</p>
+</div>
+</div>
+</div>
+
+<!-- Description -->
+<div class="space-y-6">
+<h2 class="text-3xl font-bold tracking-tight">À propos de l'expérience</h2>
+<div class="prose prose-on-surface-variant max-w-none text-on-surface-variant leading-relaxed space-y-4">
+<p>{{ event.description|linebreaks|capfirst }}</p>
+</div>
+</div>
+
+<!-- Lieu & Carte -->
+<div class="space-y-6">
+<h2 class="text-3xl font-bold tracking-tight">Le lieu</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden aspect-video md:aspect-auto h-64 shadow-sm border border-outline-variant/10">
+<img class="w-full h-full object-cover" src="{{ event.venue.image }}" alt="Intérieur {{ event.venue.nom }}"/>
+</div>
+<div class="bg-surface-container-low rounded-3xl overflow-hidden h-64 relative">
+<img class="w-full h-full object-cover opacity-80 grayscale contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsjx_4142vTleD3nZwQ3ADOsEM9RtFKchy_MzhQcLs1vOpvlS8LO0sMIHhhTh0OGpxnBvyiNuxSjPeiH6y3seXlMML49cRqwnV3M16fqxwCZ3dYpfn54Dv5yXdpEdoLVVq6PX2EG4DPNi4Jr8vgaaR09XbvICi0dYTFCmeq3tvHxANBS2Chz7wGbiHax1lOwBUzl8mYhjWMQKeHVavAMzEB8LS1T7elAcXvEkn0eHOaPCLaCqN8aNfKI40IN4Po4wKzzSLuW8fwQ"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-primary text-on-primary p-3 rounded-full shadow-2xl animate-bounce">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- Droite: Widget réservation -->
+<div class="lg:col-span-4">
+<div class="sticky top-28 space-y-6">
+<div class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-[0px_12px_32px_rgba(42,43,81,0.06)] border border-outline-variant/10">
+<div class="mb-8">
+</div>
+  
+  <a href="{% url 'ticket' event.id  %}"
+    class="w-full py-5 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold text-lg shadow-xl shadow-primary/20 hover:scale-[0.98] transition-transform flex items-center justify-center gap-3">
+    Réservez vos billets
+    <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+
+<p class="text-center text-xs text-on-surface-variant mt-6 uppercase tracking-widest font-bold">Paiement sécurisé</p>
+</div>
+
+<!-- Carte contexte secondaire -->
+<div class="bg-surface-container-low rounded-[2rem] p-6">
+<div class="flex items-start gap-4">
+<div class="p-3 bg-secondary-fixed rounded-2xl text-on-secondary-fixed">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Partenaire officiel</h4>
+<p class="text-sm text-on-surface-variant">Votre achat est garanti par Le Curateur Cinétique.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+{% endblock %}

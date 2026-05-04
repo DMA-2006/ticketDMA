@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TicketDMA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#004157",
+                    "on-error": "#ffefef",
+                    "surface-dim": "#d1d0ff",
+                    "surface-tint": "#0049e6",
+                    "secondary-dim": "#8f3000",
+                    "on-tertiary-fixed": "#001e2b",
+                    "on-primary-fixed-variant": "#002278",
+                    "on-error-container": "#510017",
+                    "surface-variant": "#dbd9ff",
+                    "on-background": "#2a2b51",
+                    "inverse-surface": "#09082f",
+                    "on-primary-container": "#001a63",
+                    "on-secondary-fixed-variant": "#903100",
+                    "surface-container-low": "#f2efff",
+                    "outline": "#73739e",
+                    "error-container": "#f74b6d",
+                    "tertiary-dim": "#005673",
+                    "surface-container-highest": "#dbd9ff",
+                    "on-primary": "#f2f1ff",
+                    "secondary-fixed-dim": "#ffb194",
+                    "surface-bright": "#f8f5ff",
+                    "background": "#f8f5ff",
+                    "secondary-fixed": "#ffc4af",
+                    "inverse-primary": "#6a89ff",
+                    "surface": "#f8f5ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#575881",
+                    "outline-variant": "#a9a9d7",
+                    "primary-container": "#829bff",
+                    "tertiary": "#006384",
+                    "primary-fixed-dim": "#6e8cff",
+                    "primary": "#0049e6",
+                    "error": "#b41340",
+                    "surface-container": "#e8e6ff",
+                    "secondary-container": "#ffc4af",
+                    "on-tertiary": "#e6f5ff",
+                    "tertiary-fixed": "#00c1fd",
+                    "primary-dim": "#0040cb",
+                    "on-surface": "#2a2b51",
+                    "on-secondary-container": "#812b00",
+                    "error-dim": "#a70138",
+                    "on-secondary": "#ffefeb",
+                    "tertiary-container": "#00c1fd",
+                    "tertiary-fixed-dim": "#00b2eb",
+                    "on-tertiary-container": "#00374b",
+                    "on-secondary-fixed": "#611e00",
+                    "surface-container-high": "#e1dfff",
+                    "inverse-on-surface": "#9999c6",
+                    "primary-fixed": "#829bff",
+                    "on-primary-fixed": "#000000",
+                    "secondary": "#a33800"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#f8f5ff]/80 backdrop-blur-xl transition-all duration-300">
+<div class="flex justify-between items-center px-8 h-20 w-full max-w-[1920px] mx-auto">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-black text-[#2a2b51] tracking-tighter">Le conservateur cinétique</span>
+<!-- Desktop Navigation Links -->
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-[#0052FF] border-b-2 border-[#0052FF] pb-1 font-bold font-['Plus_Jakarta_Sans'] tracking-tight" href="{% url 'index' %}">Explorer</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="p-2 hover:bg-[#f2efff]/50 rounded-full transition-all duration-300 active:opacity-80">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+</div>
+{% if request.session.user_id %}
+  <span class="text-on-surface font-bold">{{ request.session.user_nom }}</span>
+  <a href="{% url 'auth_logout' %}" 
+     class="bg-primary hover:bg-primary-dim text-on-primary px-6 py-2.5 rounded-full font-bold transition-all">
+    Se déconnecter
+  </a>
+{% else %}
+  <a href="{% url 'auth_email' %}" 
+     class="bg-primary hover:bg-primary-dim text-on-primary px-6 py-2.5 rounded-full font-bold transition-all">
+    Se connecter
+  </a>
+{% endif %}
+</div>
+</div>
+</nav>
+{% block content %}
+{% endblock %}
+
+
+
+
+<!-- Footer -->
+<footer class="w-full py-12 px-8 bg-[#f2efff]">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 border-t border-[#a9a9d7]/20 max-w-[1920px] mx-auto pt-12">
+<div>
+<span class="text-lg font-bold text-[#2a2b51]">Le conservateur cinétique</span>
+<p class="font-['Manrope'] text-[10px] uppercase tracking-[0.2em] mt-2 text-[#575881]">© DMA 2026 TicketDMA. Organisateur d'expériences, pas seulement de billets.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-['Manrope'] text-xs uppercase tracking-widest text-[#575881] hover:text-[#0052FF] transition-colors" href="#">Explorer</a>
+</div>
+</div>
+</footer>
+
+</body>
+</html>
