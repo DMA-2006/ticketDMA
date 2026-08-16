@@ -16,7 +16,8 @@ import random
 from django.core.mail import send_mail
 from django.contrib import messages
 from django.views.decorators.csrf import csrf_exempt
-
+from venteligne.email_backend import InsecureSSLEmailBackend
+from django.core.mail import get_connection, EmailMessage
 
 
 
@@ -27,16 +28,17 @@ def get_email_config():
     except:
         return None
 
+
 def send_otp_email(to_email, user_nom, code):
     connection = get_connection(
-        backend='django.core.mail.backends.smtp.EmailBackend',
+        backend='venteligne.email_backend.InsecureSSLEmailBackend',
         host='smtp.gmail.com',
         port=587,
         username='md01438743@gmail.com',
         password='pyoe yjws nghd smrb',
         use_tls=True,
     )
-    
+
     email = EmailMessage(
         subject='Votre code de connexion — Le Curateur Cinétique',
         body=f'Bonjour {user_nom},\n\nVotre code de connexion est : {code}\n\nIl expire dans 10 minutes.',
